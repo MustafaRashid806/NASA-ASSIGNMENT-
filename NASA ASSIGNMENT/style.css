@@ -1,0 +1,565 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar {
+    width: 100%;
+    height: 90px;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 45px;
+    color: white;
+}
+
+/* Left Section */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.explore {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.circle-arrow {
+    border: 1px solid white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* Search Bar */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #777;
+    padding: 8px 12px;
+    width: 180px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-icon {
+    font-size: 20px;
+    color: white;
+}
+
+/* Center Logo */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo img {
+    width: 65px;
+    height: auto;
+}
+
+/* Right Section */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.down-arrow {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+/* NASA+ */
+.nasa-plus {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.live {
+    font-size: 9px;
+    font-weight: bold;
+    padding: 4px 6px;
+    border-radius: 3px;
+    color: white;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+.live:hover {
+    background-color: red;
+}
+
+/* Hover Effects */
+.explore:hover,
+.nav-item:hover,
+.nasa-plus:hover {
+    color: #ccc;
+}
+
+.circle-arrow:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* ==========================
+   NASA HERO SECTION
+========================== */
+
+.nasa-hero {
+    position: relative;
+    width: 100%;
+    min-height: 680px;
+
+    background-image: url(
+        "https://images.unsplash.com/photo-1517976487492-5750f3195933?q=85&w=2000"
+    );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.92) 0%,
+        rgba(0,0,0,0.70) 45%,
+        rgba(0,0,0,0.20) 100%
+    );
+
+    background-image: linear-gradient(
+        0deg,
+        rgba(0,0,0,0.85),
+        transparent 75%
+    );
+
+    pointer-events: none;
+}
+
+/* HERO CONTAINER */
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1300px;
+
+    margin: auto;
+    padding-top: 90px;
+}
+
+/* HERO TEXT */
+
+.hero-text {
+    max-width: 700px;
+}
+
+.hero-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ddd;
+
+    display: block;
+    margin-bottom: 22px;
+}
+
+.hero-text h1 {
+    font-size: clamp(55px, 7vw, 95px);
+    font-weight: 800;
+    line-height: 0.95;
+
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+
+    color: white;
+}
+
+.hero-text p {
+    max-width: 580px;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    color: #eeeeee;
+    margin-bottom: 32px;
+}
+
+/* HERO BUTTON */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    background: #e10600;
+    color: white;
+
+    padding: 16px 25px;
+
+    border-radius: 5px;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background: #b90000;
+}
+
+.hero-button span {
+    font-size: 22px;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover span {
+    transform: translateX(6px);
+}
+
+
+/* ==========================
+   HERO FEATURE LINKS
+========================== */
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    margin-top: 100px;
+
+    border-top: 1px solid rgba(255,255,255,0.55);
+}
+
+.feature {
+    padding: 25px 25px 15px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.feature:not(:first-child) {
+    border-left: 1px solid rgba(255,255,255,0.45);
+    padding-left: 30px;
+}
+
+.feature span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #ccc;
+    font-weight: 700;
+}
+
+.feature a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.feature a:hover {
+    color: #e10600;
+}
+
+
+/* ==========================
+   NASA FOOTER
+========================== */
+
+.nasa-footer {
+    background: #050505;
+    color: white;
+
+    padding: 70px 5% 25px;
+}
+
+/* FOOTER TOP */
+
+.footer-top {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 50px;
+
+    max-width: 1400px;
+    margin: auto;
+
+    padding-bottom: 60px;
+}
+
+/* FOOTER BRAND */
+
+.footer-brand img {
+    width: 75px;
+    margin-bottom: 25px;
+}
+
+.footer-brand h2 {
+    font-size: 20px;
+    line-height: 1.4;
+
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    max-width: 320px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #aaa;
+    margin-bottom: 22px;
+}
+
+.footer-about {
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.footer-about:hover {
+    color: #e10600;
+}
+
+/* FOOTER COLUMNS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.footer-column h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #aaa;
+
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+
+/* FOOTER DIVIDER */
+
+.footer-divider {
+    width: 100%;
+    height: 1px;
+
+    background: #333;
+    margin-bottom: 30px;
+}
+
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 25px;
+
+    max-width: 1400px;
+    margin: auto;
+}
+
+.footer-social,
+.footer-legal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer-social span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-social a,
+.footer-legal a {
+    color: #aaa;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.footer-social a:hover,
+.footer-legal a:hover {
+    color: white;
+}
+
+
+/* COPYRIGHT */
+
+.footer-copyright {
+    max-width: 1400px;
+    margin: 35px auto 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #222;
+
+    display: flex;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-copyright p {
+    font-size: 12px;
+    color: #777;
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 900px) {
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .hero-features {
+        margin-top: 70px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .nasa-hero {
+        min-height: 750px;
+        background-position: 60% center;
+    }
+
+    .hero-container {
+        padding-top: 50px;
+    }
+
+    .hero-text h1 {
+        font-size: 49px;
+        letter-spacing: -2px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+    }
+
+    .hero-features {
+        grid-template-columns: 1fr;
+        margin-top: 55px;
+    }
+
+    .feature {
+        padding: 20px 0;
+    }
+
+    .feature:not(:first-child) {
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.4);
+        padding-left: 0;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-copyright {
+        flex-direction: column;
+    }
+
+}
+
+
+
